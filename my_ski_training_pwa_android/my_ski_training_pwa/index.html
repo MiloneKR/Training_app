@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18324b">
+  <meta name="description" content="Il tuo programma personale di forza, stabilità e preparazione per lo sci.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>My Ski Training</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">⛷</div>
+    <div class="brand-copy">
+      <strong>My Ski Training</strong>
+      <span>Forza · stabilità · sci</span>
+    </div>
+    <button id="installBtn" class="install-btn hidden" type="button">Installa</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-kicker">IL TUO PROGRAMMA PERSONALE</div>
+      <h1>Allenati con<br><em>controllo.</em></h1>
+      <p>Tre sessioni a settimana, sei settimane di progressione e un diario per monitorare come risponde il tuo corpo.</p>
+      <div class="hero-stats">
+        <div><b>3</b><span>sedute / settimana</span></div>
+        <div><b>6</b><span>settimane</span></div>
+        <div><b>40–50′</b><span>per seduta</span></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Sezioni">
+      <button class="tab active" data-tab="workouts">Allenamenti</button>
+      <button class="tab" data-tab="progress">Progressione</button>
+      <button class="tab" data-tab="diary">Diario</button>
+    </nav>
+
+    <section id="workoutsView" class="view active">
+      <div class="section-heading">
+        <div><span class="eyebrow">PIANO SETTIMANALE</span><h2>Le tue sessioni</h2></div>
+        <span class="week-chip" id="weekChip">Settimana 1 / 6</span>
+      </div>
+      <div class="week-control">
+        <button id="prevWeek" class="round-btn" aria-label="Settimana precedente">‹</button>
+        <div><strong id="weekLabel">Settimana 1</strong><small id="weekHint">Adattamento · RPE 5–6</small></div>
+        <button id="nextWeek" class="round-btn" aria-label="Settimana successiva">›</button>
+      </div>
+      <div id="dayCards" class="day-cards"></div>
+      <div id="workoutPanel" class="workout-panel hidden"></div>
+    </section>
+
+    <section id="progressView" class="view">
+      <span class="eyebrow">PIANO DI 6 SETTIMANE</span>
+      <h2>Progressione graduale</h2>
+      <p class="muted">Avanza solo se la tecnica resta pulita e la risposta della schiena nelle ore successive è buona. Non aumentare insieme serie, ripetizioni e resistenza.</p>
+      <div id="progressList" class="progress-list"></div>
+      <div class="note-card">
+        <strong>Come leggere l'RPE</strong>
+        <p><b>5</b> = potresti fare ancora circa 5 ripetizioni. <b>6</b> = altre 4. <b>7</b> = altre 3. Mantieni il programma prevalentemente tra RPE 5 e 7, senza cedimento.</p>
+      </div>
+    </section>
+
+    <section id="diaryView" class="view">
+      <span class="eyebrow">ASCOLTA IL TUO CORPO</span>
+      <h2>Diario di risposta</h2>
+      <p class="muted">Registra il fastidio lombare prima, dopo e la mattina successiva. I dati restano salvati su questo dispositivo.</p>
+      <form id="diaryForm" class="diary-form">
+        <label>Data <input id="diaryDate" type="date" required></label>
+        <label>Sessione
+          <select id="diarySession">
+            <option value="Lunedì – Forza gambe">Lunedì – Forza gambe</option>
+            <option value="Mercoledì – Equilibrio e parte superiore">Mercoledì – Equilibrio e parte superiore</option>
+            <option value="Venerdì – Resistenza per lo sci">Venerdì – Resistenza per lo sci</option>
+            <option value="Altro">Altro / attività quotidiana</option>
+          </select>
+        </label>
+        <div class="pain-grid">
+          <label>Prima <output id="preOut">0/10</output><input id="painPre" type="range" min="0" max="10" value="0"></label>
+          <label>Dopo <output id="postOut">0/10</output><input id="painPost" type="range" min="0" max="10" value="0"></label>
+          <label>Mattina successiva <output id="nextOut">0/10</output><input id="painNext" type="range" min="0" max="10" value="0"></label>
+        </div>
+        <label>Note <textarea id="diaryNotes" rows="3" placeholder="Esempio: fastidio dopo gli squat, scomparso dopo due ore…"></textarea></label>
+        <button class="primary-btn" type="submit">Salva nel diario</button>
+      </form>
+      <div class="history-heading"><h3>Storico</h3><button id="exportDiary" class="text-btn" type="button">Esporta CSV</button></div>
+      <div id="diaryHistory" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>My Ski Training · I tuoi dati restano sul dispositivo</p>
+    <button id="safetyBtn" class="text-btn" type="button">Note di sicurezza</button>
+  </footer>
+
+  <dialog id="safetyDialog">
+    <div class="dialog-head"><h2>Allenati in sicurezza</h2><button id="closeSafety" class="round-btn" aria-label="Chiudi">×</button></div>
+    <div class="safety-copy">
+      <p>Questa app organizza una proposta generale sulla base delle informazioni riferite. Il neurochirurgo ha autorizzato squat, split squat e wall sit; tale autorizzazione non si estende automaticamente a ogni esercizio o progressione.</p>
+      <ul>
+        <li>Segui le indicazioni del neurochirurgo e del fisioterapista che conoscono la tua situazione.</li>
+        <li>Interrompi un esercizio se il dolore aumenta o perdi il controllo tecnico.</li>
+        <li>Se il fastidio aumenta o dura più del solito, riduci il volume del 20–30% e rivaluta gli esercizi che lo provocano.</li>
+        <li>Dolore irradiato, formicolio o nuova debolezza richiedono valutazione medica.</li>
+        <li>Nuovi disturbi di vescica o intestino, anestesia nella zona genitale o debolezza importante richiedono assistenza medica urgente.</li>
+        <li>Per la spalla, usa resistenze leggere e un arco di movimento confortevole. Per il ginocchio, evita cedimenti verso l'interno.</li>
+      </ul>
+      <p>Non sono previsti burpees dinamici, sit-up, volumi elevati di push-up, salti o torsioni esplosive.</p>
+    </div>
+  </dialog>
+
+  <template id="exerciseTemplate">
+    <article class="exercise-card">
+      <div class="exercise-top">
+        <div class="exercise-illustration" aria-hidden="true"><span>↗</span></div>
+        <div class="exercise-info">
+          <span class="exercise-number"></span>
+          <h3 class="exercise-name"></h3>
+          <p class="exercise-dose"></p>
+        </div>
+        <button class="done-toggle" type="button" aria-label="Segna esercizio completato">✓</button>
+      </div>
+      <div class="exercise-details">
+        <div><span>RPE</span><b class="exercise-rpe"></b></div>
+        <div><span>Recupero</span><b class="exercise-rest"></b></div>
+      </div>
+      <p class="exercise-cue"></p>
+      <div class="sets-area"></div>
+      <button class="rest-btn" type="button">Avvia recupero</button>
+    </article>
+  </template>
+
+  <div id="timerToast" class="timer-toast hidden" role="status">
+    <div><small>RECUPERO</small><strong id="timerValue">01:30</strong></div>
+    <button id="timerPause" type="button">Pausa</button>
+    <button id="timerStop" type="button" aria-label="Ferma timer">×</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
